@@ -8,6 +8,7 @@ import { MOODS } from '../core/defaults.js';
 import { toggleHabit } from './habits.js';
 import { toggleRoutine } from './skincare.js';
 import { startDay } from './workouts.js';
+import { InstallCard } from './install.js';
 
 export const setMood = (d, m) => { const j = get('journal', d) || {}; patch('journal', d, { mood: j.mood === m ? null : m }); };
 export const MoodPicker = ({ d, big }) => { const m = get('journal', d)?.mood; return html`<div class=${'moods' + (big ? ' big' : '')} role="group" aria-label="Mood">${MOODS.map((l, i) => html`<button type="button" key=${l} aria-pressed=${m === i + 1} aria-label=${l} style=${`--m:var(--mood${i + 1})`} onClick=${() => setMood(d, i + 1)}><${Face} m=${i + 1} s=${big ? 34 : 30}/><span>${l}</span></button>`)}</div>`; };
@@ -26,6 +27,7 @@ export function Today() {
       <${Ridge} days=${W.all} scores=${W.scores} before=${prev.scores} selected=${d} onPick=${setDay}/>
       <div class="hfoot"><${IconBtn} n="left" label="Previous week" disabled=${ws <= M.startDate()} onClick=${() => setDay(D.add(d, -7) < M.startDate() ? M.startDate() : D.add(d, -7))}/><p>${W.score == null ? 'No days tracked this week' : html`Week average <b>${Math.round(W.score * 100)}%</b>${delta != null ? `, ${delta === 0 ? 'level with' : Math.abs(delta) + (delta > 0 ? ' points above' : ' points below')} the week before` : ''}`}</p><${IconBtn} n="right" label="Next week" disabled=${D.add(ws, 7) > t} onClick=${() => setDay(D.add(d, 7) > t ? t : D.add(d, 7))}/></div></section>
     ${live && html`<button type="button" class="livebar" onClick=${() => go('workouts')}><${Icon} n="dumbbell"/><span dir="auto">${live.name} in progress</span><b>Resume</b></button>`}
+    <${InstallCard} where="today"/>
     <div class="quick">${[['plus', 'Meal', () => openSheet('food', { date: d })], ['dumbbell', 'Workout', () => go('workouts')], ['check', 'Habit', () => openSheet('habitTick', { date: d })], ['edit', 'Note', () => openSheet('note', { date: d, note: note || '' })]].map(([i, l, f]) => html`<${Btn} key=${l} icon=${i} onClick=${f}>${l}</${Btn}>`)}</div>
     <div class="cols"><div>
       <div class="tiles"><${Routine} d=${d} r="am" title="Morning routine"/><${Routine} d=${d} r="pm" title="Evening routine"/>

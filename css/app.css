@@ -100,3 +100,4 @@ b[dir=auto],span[dir=auto],small[dir=auto],.check span{text-align:left!important
 .card>p+p,.card>p+.stack,.card>p+.btn,.seg+p{margin-top:10px}
 @media(max-width:679px){.editor .card>.two{grid-template-columns:minmax(0,1fr)}}
 .result{background:var(--s2);border-radius:14px;padding:4px 16px 14px;margin:14px 0}.result p+p{margin-top:6px}.calcu .field .seg{padding:2px}.calcu .seg button{min-height:40px}.macros .btn{justify-self:start}
+.install{border-color:color-mix(in srgb,var(--ember) 45%,transparent);margin-bottom:14px}.install ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}.install ol svg{display:inline-block;vertical-align:-4px}.install ol+p,.install p+p{margin-top:12px}.install .btn{margin-top:12px}
