@@ -1,5 +1,5 @@
 // Offline support for the installed app: network first, saved copy when offline.
-const CACHE = 'ascend-v3';
+const CACHE = 'ascend-v4';
 const FILES = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'data/foods.json', 'vendor/preact-htm.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'js/app.js',
   ...['dates', 'backends', 'store', 'defaults', 'model', 'foods', 'media', 'backup', 'energy'].map(f => `js/core/${f}.js`), ...['state', 'kit', 'charts'].map(f => `js/ui/${f}.js`),
   ...['today', 'skincare', 'photos', 'journal', 'workouts', 'nutrition', 'body', 'habits', 'sleep', 'goals', 'report', 'preferences', 'calculator', 'install'].map(f => `js/views/${f}.js`)];

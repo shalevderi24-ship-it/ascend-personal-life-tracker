@@ -35,7 +35,7 @@ const Loading = () => html`<div class="loading" role="status"><svg width="120" h
 const Guard = ({ children }) => { const [err, reset] = useErrorBoundary(e => console.error(e)); return err ? html`<div class="loading"><h1>This section hit a problem</h1><p>Your data is safe. Try again, or open another section.</p><${Btn} kind="main" onClick=${reset}>Try again</${Btn}></div>` : children; };
 
 function App() {
-  const [, tick] = useState(0); useEffect(() => onChange(() => tick(x => x + 1)), []);
+  const [, tick] = useState(0); useEffect(() => { const f = () => tick(x => x + 1), off = onChange(f); f(); return off; }, []); // f(): data may have arrived before this ran
   if (status.phase === 'loading') return html`<${Loading}/>`;
   if (status.phase === 'error') return html`<div class="loading"><h1>ASCEND could not open</h1><p>${status.error}</p><${Btn} kind="main" onClick=${() => location.reload()}>Try again</${Btn}></div>`;
   const S = ui.sheet && SHEETS[ui.sheet.name], sheet = S && html`<${Guard} key=${ui.sheet.key}><${S} draft=${ui.sheet.draft}/></${Guard}>`, toast = html`<div class="toast" role="status">${ui.toast && html`<div><span dir="auto">${ui.toast.text}</span>${ui.toast.undo && html`<button type="button" onClick=${runUndo}>Undo</button>`}</div>`}</div>`;
