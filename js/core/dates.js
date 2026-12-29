@@ -1,0 +1,24 @@
+// Local-time date helpers. A "day" is always a YYYY-MM-DD string.
+const pad = n => String(n).padStart(2, '0');
+export const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const today = () => iso(new Date());
+export const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+export const add = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+export const addMonths = (s, n) => { const d = parse(s); d.setDate(1); d.setMonth(d.getMonth() + n); return iso(d); };
+export const diff = (a, b) => Math.round((parse(a) - parse(b)) / 864e5);
+export const dow = s => parse(s).getDay();
+export const weekStart = (s, first = 0) => add(s, -((dow(s) - first + 7) % 7));
+export const range = (a, n) => Array.from({ length: Math.max(0, n) }, (_, i) => add(a, i));
+export const between = (a, b) => range(a, diff(b, a) + 1);
+export const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '') && iso(parse(s)) === s;
+const f = o => { const x = new Intl.DateTimeFormat('en-GB', o); return s => x.format(parse(s)); };
+export const fmtLong = f({ weekday: 'long', day: 'numeric', month: 'long' });
+export const fmtMed = f({ weekday: 'short', day: 'numeric', month: 'short' });
+export const fmtShort = f({ day: 'numeric', month: 'short' });
+export const fmtFull = f({ day: 'numeric', month: 'short', year: 'numeric' });
+export const fmtMonth = f({ month: 'long', year: 'numeric' });
+export const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const relative = s => { const n = diff(s, today()); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : n === 1 ? 'Tomorrow' : fmtMed(s); };
+export const daysLabel = d => d.length === 7 ? 'Every day' : !d.length ? 'Never' : [...d].sort().map(i => DAYS[i]).join(', ');
+export const clock = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
+export const hm = min => min == null ? '–' : `${Math.floor(min / 60)}h ${pad(Math.round(min % 60))}m`;
