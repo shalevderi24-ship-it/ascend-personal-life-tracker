@@ -78,6 +78,57 @@ Pick two or three signature transitions per film. No template spins or glitches.
 - Keep one accent color for the most important object.
 - Silhouette is stronger than detail when a character hides something.
 
+### Color theory: catching the eye
+
+**The eye goes to what is different, not to what is colorful.** Attention research explains "pop-out" as local contrast: an item that differs from its neighbors in color, direction or movement **[S7]**. One red scarf in a blue city pulls the eye. One red scarf in a red city is invisible. What people are looking for matters too, so color guides the eye but does not force it.
+
+**Rules for every film**
+
+1. **70 / 25 / 5.** About 70% base color, 25% supporting color, 5% accent.
+2. **The accent belongs to the story.** One object or person owns it. Nothing else in the frame may use it.
+3. **Brightness first.** Check each frame in black and white. If the subject disappears, fix the light before the color.
+4. **Lower the background, not just raise the subject.** Reduce background saturation and brightness around the face.
+5. **Warm against cool.** Warm skin and hair on a cool background, or the reverse.
+6. **Hook frame:** the strongest contrast of the first 10 seconds, in one clear shape. It must read at thumbnail size.
+7. **Save one color.** Hold it back until the climax, so its arrival is an event.
+8. **Change with the hero.** Palette shifts when the character changes, not only when the place does.
+
+**Choose a scheme by feeling**
+
+| Scheme | What it is | Use it for |
+|---|---|---|
+| Complementary | Opposite hues, one dominant | Conflict, action, hooks |
+| Analogous | Neighbor hues, low contrast | Calm, love, memory, unease when sickly |
+| Monochrome + accent | One hue and one intruder | Obsession, loss, a clue, a villain |
+| Triadic | Three spaced hues, one dominant | Childhood, fantasy, comedy |
+| Discordant | One hue that does not belong | Lies, danger, a wrong world |
+
+**Starter palettes.** Contrast is the measured brightness ratio between subject and background. Above 4 separates well. Below 4, add a rim light or a darker background.
+
+| Mood | Subject | Background | Contrast |
+|---|---|---|---|
+| Hope against the night | `#FFD84A` yellow | `#1B2A5C` navy | 9.9 |
+| Magic, mystery | `#FFC857` gold | `#2E1F4D` violet | 9.6 |
+| Adventure, action | `#FF9A3C` orange | `#0E3A46` teal | 5.8 |
+| Danger in nature | `#E5383B` red | `#16302B` dark green | 3.3, needs rim light |
+| Tender memory | `#1F7A7A` teal | `#F2B59A` peach | 2.9, needs rim light |
+| Grief, revenge | `#E02B3A` red | `#3A3F45` gray | 2.3, needs a darker background |
+
+**Color meanings are not fixed.** Red can be love, danger or home. The film teaches its own meaning: show the color with the same feeling twice, then break the pattern at the twist.
+
+**Never rely on red against green alone.** Some viewers cannot tell them apart. Add a brightness difference.
+
+**Block to include in every prompt**
+
+```
+COLOR: base [hue, 70%], support [hue, 25%], accent [hex, 5%].
+The accent appears only on [object/person] and means [feeling].
+Keep the area around the subject darker and less saturated.
+Every key frame must still read in black and white and at thumbnail size.
+Palette changes at [moment] because [the hero changes].
+Color held back until the climax: [hex].
+```
+
 ## 7. Acting with blocky characters
 
 They have no fingers or nose, so posture, head angle, eyes and timing do the work.
@@ -273,6 +324,9 @@ film_name/
 - [ ] Eyes look at the right thing
 - [ ] Clothes, injuries, props and light match between shots
 - [ ] One clear biggest moment
+- [ ] Black-and-white test: the subject is still obvious
+- [ ] Accent color appears only where the story needs it
+- [ ] Hook frame reads at thumbnail size
 - [ ] No music, unless added by hand
 - [ ] Captions exact, outside faces and app buttons
 - [ ] No unsafe flashing
@@ -288,6 +342,7 @@ Most were read as search excerpts, because the sites were blocked in the researc
 - **[S4]** The Strongest Battlegrounds: [fan wiki](https://the-strongest-battlegrounds.fandom.com/wiki/The_Strongest_Hero)
 - **[S5]** Impact and smear frames: [80 Level](https://80.lv/articles/learn-how-to-add-accents-to-your-animations-with-impact-frames), [Bloop Animation](https://www.bloopanimation.com/the-art-of-smear-frames/)
 - **[S6]** Hit-stop: [Source Gaming translation of Sakurai's column](https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/)
+- **[S7]** Attention and color contrast: [review of pop-out and saliency](https://pmc.ncbi.nlm.nih.gov/articles/PMC3899109), [conflicting eye-tracking results](https://pmc.ncbi.nlm.nih.gov/articles/PMC5897145). Color schemes in film: [StudioBinder](https://www.studiobinder.com/blog/how-to-use-color-in-film/). The 70/25/5 split and mood pairings are our own starting points.
 - Blender: [official release notes](https://developer.blender.org/docs/release_notes/)
 
 ## 16. Technique log
