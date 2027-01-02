@@ -11,8 +11,9 @@ Evidence labels: **[S]** = backed by a source in section 14. **[M]** = measured 
 3. **No music in any prompt.** Prompts ask for voices, sound effects and ambience only. Music is added by hand afterwards, so the prompt must leave room for it (section 12).
 4. **Every story passes the scorecard** (section 13) before it is shown.
 5. **Color is planned in every prompt.** Base, support and one story accent that catches the eye ([color theory](CINEMATIC_DIRECTION.md#color-theory-catching-the-eye)).
-6. **Be honest.** If an idea is weak, say why and offer a stronger version.
-7. **Original characters and worlds.** Learn why a film works. Never copy its plot, names or designs.
+6. **Every script comes with two mood sketches:** the environment, and the top moment with its full effects. They set the look, and are attached to the prompt as references.
+7. **Be honest.** If an idea is weak, say why and offer a stronger version.
+8. **Original characters and worlds.** Learn why a film works. Never copy its plot, names or designs.
 
 ## 2. What fits in two minutes
 
